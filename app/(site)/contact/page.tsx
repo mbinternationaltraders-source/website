@@ -4,8 +4,8 @@ import { EnquiryForm } from "@/components/enquiry-form";
 import { metadataFor } from "@/lib/seo";
 import { Letters } from "@/components/motion";
 export const metadata = metadataFor(
-  "Contact & location",
-  "Talk to MB International Traders about industrial and appliance components. Find us at Ali Pur Chowk, GT Road Bypass, Gujranwala.",
+  "Contact Our Gujranwala Wholesale Team",
+  "Contact MB International Traders in Gujranwala, Pakistan for appliance component quotations. Call +92 305 9617100 or send specifications and destination.",
   "/contact",
 );
 export default function Contact() {
@@ -15,7 +15,8 @@ export default function Contact() {
         <Letters as="h1" text="Contact" />
         <p>
           A part number, a photo or a bulk requirement. WhatsApp is usually the
-          fastest way to reach us.
+          fastest way to reach us. For international enquiries, include your delivery country,
+          city and required quantity so we can discuss supply arrangements.
         </p>
       </section>
       <section className="container section-tight contact-layout">

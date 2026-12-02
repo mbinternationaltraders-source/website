@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { getCatalog, getProduct } from "@/lib/catalog/data";
 import { ProductDetail } from "@/components/catalog/product-detail";
 import { ProductCard } from "@/components/catalog/product-card";
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { ProductBuyingGuide } from "@/components/product-buying-guide";
+import { getPhotos, photoSrc } from "@/lib/catalog/media";
 import { metadataFor, jsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 export async function generateStaticParams() {
@@ -18,7 +21,8 @@ export async function generateMetadata({
   const p = await getProduct((await params).slug);
   // Resolved before the page streams, so an unknown slug gets a real 404 status, not a "soft 404".
   if (!p) notFound();
-  return metadataFor(p.name, describe(`${p.summary} ${p.description}`), `/products/${p.slug}`);
+  const name = `${p.name}${p.model ? ` ${p.model}` : ""}`;
+  return metadataFor(`${name} Supplier`, describe(`${p.summary} Request a wholesale quote from MB International Traders, Gujranwala, Pakistan. Local and overseas enquiries welcome.`), `/products/${p.slug}`);
 }
 async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const product = await getProduct((await params).slug);
@@ -43,6 +47,7 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
         </nav>
         <ProductDetail product={product} industries={industries} />
       </section>
+      <ProductBuyingGuide product={product} />
       {related.length > 0 && (
         <section className="container section">
           <div className="section-head">
@@ -58,15 +63,25 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
           </div>
         </section>
       )}
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: site.url },
+        { name: "Products", url: `${site.url}/products` },
+        { name: product.name, url: `${site.url}/products/${product.slug}` },
+      ]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "Product",
+            "@id": `${site.url}/products/${product.slug}#product`,
             name: product.name,
             description: product.summary,
             url: `${site.url}/products/${product.slug}`,
+            image: [
+              ...getPhotos(product.slug).map((photo) => new URL(photoSrc(photo, 1100), site.url).toString()),
+              ...(product.media ?? []).map((photo) => new URL(photo.url, site.url).toString()),
+            ],
             brand: { "@type": "Brand", name: "C3M" },
             ...(product.model ? { model: product.model } : {}),
             additionalProperty: product.specs

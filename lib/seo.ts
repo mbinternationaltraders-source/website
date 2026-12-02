@@ -1,23 +1,33 @@
 import type { Metadata } from "next";
 import { site } from "./site";
+
+// Public production pages must not depend on the sample-content launch flag.
+// Preview deployments and local development remain excluded from search.
+export function canIndexSite(nodeEnv?: string, vercelEnv?: string) {
+  return nodeEnv === "production" && (!vercelEnv || vercelEnv === "production");
+}
+export const isIndexableSite = canIndexSite(process.env.NODE_ENV, process.env.VERCEL_ENV);
+
 export function metadataFor(
   title: string,
   description: string,
   path: string,
 ): Metadata {
+  const canonicalUrl = new URL(path, site.url).toString();
+  const fullTitle = path === "/" ? `${site.name} | ${title}` : `${title} | ${site.name}`;
   return {
-    title,
+    title: path === "/" ? { absolute: fullTitle } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${title} | ${site.name}`,
+      title: fullTitle,
       description,
-      url: path,
+      url: canonicalUrl,
       type: "website",
       siteName: site.name,
       images: [
         {
-          url: "/opengraph-image",
+          url: new URL("/opengraph-image", site.url).toString(),
           width: 1200,
           height: 630,
           alt: "MB International Traders — Components for manufacturers",
@@ -26,9 +36,9 @@ export function metadataFor(
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
-      images: ["/opengraph-image"],
+      images: [new URL("/opengraph-image", site.url).toString()],
     },
   };
 }

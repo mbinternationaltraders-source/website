@@ -13,8 +13,8 @@ import { metadataFor, jsonLd } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "Components for manufacturers and workshops",
-  "C3M motors, pumps, bearings and heating components. Explore the full collection and request a business quotation from Gujranwala, Pakistan.",
+  "Wholesale Appliance Components",
+  "Wholesale pumps, motors, bearings, timers and heating parts from Gujranwala, Pakistan. MB International Traders welcomes local and international enquiries.",
   "/",
 );
 
@@ -51,6 +51,16 @@ export default async function Home() {
       <section className="container clients-band" aria-labelledby="clients-title">
         <h2 id="clients-title" className="side-label">Our clients</h2>
         <ClientGrid />
+      </section>
+
+      <section className="container section-tight sourcing-intro" aria-labelledby="sourcing-title">
+        <h2 id="sourcing-title">Appliance components for manufacturers and wholesale buyers</h2>
+        <p>MB International Traders is an appliance component supplier in Gujranwala, Pakistan.
+          Explore cooler pumps, fan motors, washing machine timers, switches, bearings, capacitors
+          and heating elements. We welcome enquiries from Pakistan and international wholesale buyers.</p>
+        <p>Send the part number or specifications, order quantity and delivery country.
+          Availability, minimum order, price and delivery arrangements are confirmed with each quotation.</p>
+        <Link className="text-link" href="/wholesale">Wholesale enquiries and buying requirements →</Link>
       </section>
 
       <section className="container section" aria-labelledby="featured-title">
@@ -218,10 +228,14 @@ export default async function Home() {
             {
               "@context": "https://schema.org",
               "@type": "Organization",
+              "@id": `${site.url}/#organization`,
               name: site.name,
+              alternateName: "M.B International Traders",
               url: site.url,
               telephone: site.phoneE164,
               email: site.email,
+              sameAs: [site.facebook],
+              logo: `${site.url}/icon.svg`,
               brand: { "@type": "Brand", name: "C3M" },
               address: {
                 "@type": "PostalAddress",
@@ -235,6 +249,16 @@ export default async function Home() {
               "@context": "https://schema.org",
               "@type": "FAQPage",
               mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${site.url}/#website`,
+              name: site.name,
+              alternateName: "M.B International Traders",
+              url: `${site.url}/`,
+              publisher: { "@id": `${site.url}/#organization` },
+              inLanguage: "en",
             },
           ]),
         }}

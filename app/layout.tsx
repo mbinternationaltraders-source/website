@@ -5,6 +5,7 @@ import { RevealObserver } from "@/components/reveal-observer";
 import { BasketProvider } from "@/lib/basket";
 import { PreferencesProvider, Analytics } from "@/components/preferences";
 import { site } from "@/lib/site";
+import { isIndexableSite } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,15 +17,14 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "MB International Traders — Components for manufacturers",
+    default: "MB International Traders | Wholesale Appliance Components",
     template: "%s | MB International Traders",
   },
   description:
-    "Explore C3M motors, pumps, bearings and appliance components. Build your requirement list and request a business quotation from Gujranwala, Pakistan.",
-  robots:
-    process.env.NEXT_PUBLIC_LAUNCH_READY === "true"
-      ? { index: true, follow: true }
-      : { index: false, follow: false },
+    "Appliance components from Gujranwala, Pakistan. Pumps, motors, bearings, timers and heating parts for manufacturers and wholesale buyers. Request a quotation.",
+  robots: isIndexableSite
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
+    : { index: false, follow: false },
   icons: { icon: "/icon.svg" },
 };
 export const viewport: Viewport = { themeColor: "#f5f5f5" };

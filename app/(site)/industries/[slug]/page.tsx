@@ -6,6 +6,8 @@ import { getCatalog, getIndustry } from "@/lib/catalog/data";
 import { ProductCard } from "@/components/catalog/product-card";
 import { Letters } from "@/components/motion";
 import { metadataFor } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { site } from "@/lib/site";
 export async function generateStaticParams() {
   return (await getCatalog()).industries.map((i) => ({ slug: i.slug }));
 }
@@ -17,7 +19,7 @@ export async function generateMetadata({
   const data = await getIndustry((await params).slug);
   // Resolved before the page streams, so an unknown slug gets a real 404 status, not a "soft 404".
   if (!data) notFound();
-  return metadataFor(data.industry.name + " manufacturing", data.industry.intro, `/industries/${data.industry.slug}`);
+  return metadataFor(data.industry.name + " Components Supplier", data.industry.intro, `/industries/${data.industry.slug}`);
 }
 async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const data = await getIndustry((await params).slug);
@@ -25,6 +27,10 @@ async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { industry, products } = data;
   return (
     <>
+      <BreadcrumbJsonLd items={[
+        { name: "Industries", url: `${site.url}/industries` },
+        { name: industry.name, url: `${site.url}/industries/${industry.slug}` },
+      ]} />
       <section className="container page-head">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/industries">Industries</Link>

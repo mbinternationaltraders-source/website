@@ -3,8 +3,8 @@ import { CatalogBrowser } from "@/components/catalog/catalog-browser";
 import { metadataFor } from "@/lib/seo";
 import { Letters } from "@/components/motion";
 export const metadata = metadataFor(
-  "Product catalog",
-  "Explore motors, pumps, ball bearings, timers and heating components. Find a component and add it to your business quotation.",
+  "Wholesale Appliance Parts Catalogue",
+  "Browse cooler pumps, fan motors, bearings, capacitors, washing machine timers and heating elements. Request a wholesale quotation from Gujranwala, Pakistan.",
   "/products",
 );
 export default async function Catalog() {

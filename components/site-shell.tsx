@@ -154,6 +154,7 @@ export function Footer() {
             <Link key={href} href={href}>{text}</Link>
           ))}
           <Link href="/quote">Quote list</Link>
+          <Link href="/wholesale">Wholesale enquiries</Link>
           <a href={site.directions} target="_blank" rel="noopener noreferrer">Directions <span aria-hidden="true">↗</span></a>
           <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
         </nav>
