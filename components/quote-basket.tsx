@@ -10,7 +10,8 @@ import { ProductPhoto } from "./product-photo";
 import { EnquiryForm } from "./enquiry-form";
 import { whatsappLink } from "@/lib/site";
 import { PageLoader } from "./page-loader";
-export function QuoteBasket({ products }: { products: Product[] }) {
+import { DirectEnquiry } from "./direct-enquiry";
+export function QuoteBasket({ products, onlineEnquiries }: { products: Product[]; onlineEnquiries: boolean }) {
   const { items, ready, update, remove, clear } = useBasket();
   // Only rejected edits live here; the basket stays the single source of truth for accepted quantities,
   // so re-adding an item elsewhere or removing it can never leave a stale number or stale error behind.
@@ -149,7 +150,7 @@ export function QuoteBasket({ products }: { products: Product[] }) {
         </p>
       </section>
       <section className="quote-form-card">
-        <h2>Let’s get the details.</h2>
+        <h2>{onlineEnquiries ? "Let’s get the details." : "Send your quote list"}</h2>
         <p>
           Tell us how to reach you. Our team will review your requirements and
           discuss the next step.
@@ -158,6 +159,10 @@ export function QuoteBasket({ products }: { products: Product[] }) {
           <div className="form-error" role="alert">
             Remove unavailable items before sending this quote.
           </div>
+        ) : !onlineEnquiries ? (
+          hasInvalid ? (
+            <p className="form-error" role="alert">Correct the quantities before preparing your enquiry.</p>
+          ) : <DirectEnquiry message={message} />
         ) : (
           <>
             {hasInvalid && (

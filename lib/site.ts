@@ -19,7 +19,7 @@ export const site = {
     postalCode: "52250",
     country: "PK",
   },
-  hours: "9:00 AM – 5:00 PM Pakistan time (UTC+05:00)",
+  hours: "Monday–Saturday, 9:00 AM – 5:00 PM Pakistan time (UTC+05:00). Sunday closed.",
   // shortcut: plus-code query embed, replace with the owner's verified Share → Embed URL (spec §9).
   mapEmbed:
     "https://www.google.com/maps?q=54HX%2BFFV%20Gujranwala&output=embed",

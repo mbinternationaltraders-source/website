@@ -2,6 +2,7 @@ import { getCatalog } from "@/lib/catalog/data";
 import { QuoteBasket } from "@/components/quote-basket";
 import { metadataFor } from "@/lib/seo";
 import { Letters } from "@/components/motion";
+import { onlineEnquiriesConfigured } from "@/lib/server/enquiry-config";
 export const metadata = {
   ...metadataFor(
     "Your quotation",
@@ -23,7 +24,7 @@ export default async function Quote() {
         </p>
       </section>
       <section className="container section-tight">
-        <QuoteBasket products={products} />
+        <QuoteBasket products={products} onlineEnquiries={onlineEnquiriesConfigured()} />
       </section>
     </>
   );

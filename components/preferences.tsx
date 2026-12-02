@@ -8,6 +8,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { contactMethod, referrerOrigin } from "@/lib/analytics";
 type Choices = {
   version: 1;
   analytics: boolean;
@@ -178,7 +179,7 @@ export function Analytics() {
   const pathname = usePathname();
   const id = process.env.NEXT_PUBLIC_GA4_ID;
   useEffect(() => {
-    if (!choices?.analytics || !id || !/^G-[A-Z0-9]+$/.test(id)) return;
+    if (!choices?.analytics || !id || !/^G-[A-Z0-9]+$/.test(id) || pathname.startsWith("/admin")) return;
     const w = window as typeof window & {
       dataLayer?: unknown[];
       gtag?: (...args: unknown[]) => void;
@@ -200,6 +201,8 @@ export function Analytics() {
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
+        page_location: location.origin + pathname,
+        page_referrer: referrerOrigin(document.referrer),
       });
     }
     if (!pathname.startsWith("/admin"))
@@ -207,7 +210,19 @@ export function Analytics() {
         page_path: pathname,
         page_location: location.origin + pathname,
         page_title: document.title,
+        page_referrer: referrerOrigin(document.referrer),
       });
+    const onContactClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      const method = link ? contactMethod(link.getAttribute("href") ?? "") : null;
+      if (method) w.gtag?.("event", "contact_click", {
+        contact_method: method,
+        page_path: pathname,
+        page_location: location.origin + pathname,
+      });
+    };
+    document.addEventListener("click", onContactClick);
+    return () => document.removeEventListener("click", onContactClick);
   }, [choices?.analytics, id, pathname]);
   return null;
 }

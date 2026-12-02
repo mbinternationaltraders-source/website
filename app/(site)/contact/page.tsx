@@ -3,6 +3,8 @@ import { ContactMap } from "@/components/contact-map";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { metadataFor } from "@/lib/seo";
 import { Letters } from "@/components/motion";
+import { DirectEnquiry } from "@/components/direct-enquiry";
+import { onlineEnquiriesConfigured } from "@/lib/server/enquiry-config";
 export const metadata = metadataFor(
   "Contact Our Gujranwala Wholesale Team",
   "Contact MB International Traders in Gujranwala, Pakistan for appliance component quotations. Call +92 305 9617100 or send specifications and destination.",
@@ -68,7 +70,7 @@ export default function Contact() {
         </div>
         <div className="contact-form-box">
           <h2>What can we help with?</h2>
-          <EnquiryForm kind="contact" />
+          {onlineEnquiriesConfigured() ? <EnquiryForm kind="contact" /> : <DirectEnquiry />}
         </div>
       </section>
       <section className="container section map-section">
