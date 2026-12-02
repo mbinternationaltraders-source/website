@@ -25,7 +25,10 @@ export const metadata: Metadata = {
   robots: isIndexableSite
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
     : { index: false, follow: false },
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+  },
 };
 export const viewport: Viewport = { themeColor: "#f5f5f5" };
 export default function RootLayout({
