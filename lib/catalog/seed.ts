@@ -1,7 +1,7 @@
 import type { Industry, Product } from "./types";
 
 // Seed catalog. SKUs ending in -TBC are placeholders until the owner confirms model numbers.
-const UPDATED = "2026-10-11";
+const UPDATED = "2026-12-02";
 const pcs = { units: ["pcs" as const], minQty: null };
 
 export const industries: Industry[] = [
@@ -193,7 +193,7 @@ export const products: Product[] = [
     modelNote: "Model to confirm",
     summary: "Mechanical wash timer for semi-automatic washers.",
     description:
-      "Rotary wash timer. Terminals and the timing mechanism are confirmed against your current part before any cutaway is published.",
+      "Mechanical rotary wash timer for semi-automatic washing machines. Send the machine model, timing range, terminal arrangement and mounting dimensions so we can confirm the required variant for your order.",
     cardSpecs: [
       "Timing range to confirm",
       "Terminals to confirm",
@@ -248,7 +248,7 @@ export const products: Product[] = [
     modelNote: "Size to confirm",
     summary: "Deep groove ball bearings for motors and appliances.",
     description:
-      "Bearing designation, dimensions, ball count and seal type are confirmed per order. The drawing shows a general deep groove layout.",
+      "Deep groove ball bearings for appliance and motor assemblies. Include the full bearing designation, bore, outside diameter, width and seal or shield requirement with your quantity. The exact specification is confirmed per order.",
     cardSpecs: [
       "Designation to confirm",
       "Dimensions to confirm",
@@ -302,7 +302,7 @@ export const products: Product[] = [
     modelNote: "Fitting to confirm",
     summary: "Immersion heating element for water geysers.",
     description:
-      "Element, mounting flange and terminals. Internal construction is not shown without supplier evidence. Fit and rating are confirmed per enquiry.",
+      "Immersion heating element for water geysers. Send the appliance model, voltage, wattage, element length and flange or thread measurements. We confirm the fitting and electrical rating before supply.",
     cardSpecs: [
       "Thread size to confirm",
       "Voltage to confirm",
@@ -330,7 +330,7 @@ export const products: Product[] = [
     summary:
       "Rocker switches for washer control panels, 2-position and 3-position.",
     description:
-      "Two separate variants: 2-position and 3-position. The drawing shows the shared rocker layout; the 3-position rocker geometry is confirmed before supply.",
+      "Rocker switches for washer control panels, with separate 2-position and 3-position variants. Include the required switching function, contact rating, terminal layout and panel cut-out dimensions with your enquiry.",
     cardSpecs: ["2-position", "3-position", "Rating to confirm"],
     specs: [
       {
@@ -359,7 +359,7 @@ export const products: Product[] = [
     modelNote: "Rating to confirm",
     summary: "Motor run capacitors for fans, coolers and washers.",
     description:
-      "Capacitance, voltage and capacitor type are confirmed before supply. The section view shows a typical film winding inside a sealed case.",
+      "Motor-run capacitors for fan, cooler and washing machine applications. Send the capacitance in µF, rated voltage, tolerance, dimensions and lead or terminal arrangement. Each rating and physical format is confirmed before supply.",
     cardSpecs: [
       "Capacitance to confirm",
       "Voltage to confirm",

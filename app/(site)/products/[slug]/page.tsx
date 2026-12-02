@@ -10,6 +10,7 @@ import { ProductBuyingGuide } from "@/components/product-buying-guide";
 import { getPhotos, photoSrc } from "@/lib/catalog/media";
 import { metadataFor, jsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { productSearchCopy } from "@/lib/catalog/search-copy";
 export async function generateStaticParams() {
   return (await getCatalog()).products.map((p) => ({ slug: p.slug }));
 }
@@ -21,8 +22,8 @@ export async function generateMetadata({
   const p = await getProduct((await params).slug);
   // Resolved before the page streams, so an unknown slug gets a real 404 status, not a "soft 404".
   if (!p) notFound();
-  const name = `${p.name}${p.model ? ` ${p.model}` : ""}`;
-  return metadataFor(`${name} Supplier`, describe(`${p.summary} Request a wholesale quote from MB International Traders, Gujranwala, Pakistan. Local and overseas enquiries welcome.`), `/products/${p.slug}`);
+  const copy = productSearchCopy(p);
+  return metadataFor(copy.title, copy.description, `/products/${p.slug}`);
 }
 async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const product = await getProduct((await params).slug);
@@ -106,11 +107,4 @@ export default function Page(props: { params: Promise<{ slug: string }> }) {
       <ProductPage {...props} />
     </Suspense>
   );
-}
-
-// Search snippets: up to ~160 characters, cut at a word boundary.
-function describe(text: string) {
-  if (text.length <= 160) return text;
-  const cut = text.slice(0, 157);
-  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }

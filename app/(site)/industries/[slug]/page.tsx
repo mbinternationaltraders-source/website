@@ -8,6 +8,8 @@ import { Letters } from "@/components/motion";
 import { metadataFor } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { site } from "@/lib/site";
+import { guidesForIndustry } from "@/lib/buying-guides";
+import { BuyingGuideLinks } from "@/components/buying-guide-links";
 export async function generateStaticParams() {
   return (await getCatalog()).industries.map((i) => ({ slug: i.slug }));
 }
@@ -60,6 +62,7 @@ async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
             </li>
           ))}
         </ol>
+        <BuyingGuideLinks guides={guidesForIndustry(industry.slug)} />
       </section>
     </>
   );

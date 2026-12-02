@@ -4,6 +4,8 @@ import { site, whatsappLink } from "@/lib/site";
 import { getCatalog } from "@/lib/catalog/data";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { Letters } from "@/components/motion";
+import { buyingGuides } from "@/lib/buying-guides";
+import { BuyingGuideLinks } from "@/components/buying-guide-links";
 
 export const metadata = metadataFor(
   "Wholesale Appliance Components from Pakistan",
@@ -61,6 +63,11 @@ export default async function Wholesale() {
         Submitting an enquiry does not place an order or take payment. Please wait for a confirmed
         quotation before making purchasing or delivery commitments.</p>
       <Link className="text-link" href="/contact">Contact details and location →</Link>
+    </section>
+    <section className="container section wholesale-copy">
+      <h2>Help identifying your components</h2>
+      <p>Prepare the details for each item before sending a mixed requirement. These guides explain which labels, dimensions and application details to include.</p>
+      <BuyingGuideLinks guides={buyingGuides} />
     </section>
     <section className="container section wholesale-copy" aria-labelledby="wholesale-faq">
       <h2 id="wholesale-faq">Wholesale buying questions</h2>

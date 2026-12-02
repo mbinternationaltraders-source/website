@@ -2,6 +2,8 @@ import Link from "next/link";
 import { buyingGuidance } from "@/lib/catalog/buying-guidance";
 import type { Product } from "@/lib/catalog/types";
 import { whatsappLink } from "@/lib/site";
+import { guidesForProduct } from "@/lib/buying-guides";
+import { BuyingGuideLinks } from "@/components/buying-guide-links";
 
 export function ProductBuyingGuide({ product }: { product: Product }) {
   const items = buyingGuidance[product.slug];
@@ -16,6 +18,7 @@ export function ProductBuyingGuide({ product }: { product: Product }) {
         are confirmed individually.</p>
       <p><a className="text-link" href={whatsappLink(`Hello, I would like a wholesale quotation for ${product.name}${product.model ? ` ${product.model}` : ""}. Quantity: __. Delivery country and city: __. Required specifications: __.`)} target="_blank" rel="noopener noreferrer">Discuss this component on WhatsApp →</a></p>
       <Link className="text-link" href="/wholesale">Read the wholesale enquiry guide →</Link>
+      <BuyingGuideLinks guides={guidesForProduct(product.slug)} />
     </section>
   );
 }

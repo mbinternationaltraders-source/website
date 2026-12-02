@@ -2,6 +2,7 @@ import { getCatalog } from "@/lib/catalog/data";
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
 import { metadataFor } from "@/lib/seo";
 import { Letters } from "@/components/motion";
+import Link from "next/link";
 export const metadata = metadataFor(
   "Wholesale Appliance Parts Catalogue",
   "Browse cooler pumps, fan motors, bearings, capacitors, washing machine timers and heating elements. Request a wholesale quotation from Gujranwala, Pakistan.",
@@ -20,6 +21,10 @@ export default async function Catalog() {
       </section>
       <section className="container section-tight">
         <CatalogBrowser {...catalog} />
+      </section>
+      <section className="container section wholesale-copy">
+        <h2>Not sure which specification to request?</h2>
+        <p>Use our <Link className="text-link" href="/guides">component buying guides</Link> to gather the label, connection and mounting details. For several parts in one order, read the <Link className="text-link" href="/wholesale">wholesale enquiry requirements</Link>.</p>
       </section>
     </>
   );

@@ -61,6 +61,7 @@ export default async function Home() {
         <p>Send the part number or specifications, order quantity and delivery country.
           Availability, minimum order, price and delivery arrangements are confirmed with each quotation.</p>
         <Link className="text-link" href="/wholesale">Wholesale enquiries and buying requirements →</Link>
+        <p>Need help identifying a component? Our <Link className="text-link" href="/guides">buying guides for pumps, timers and capacitors</Link> explain what to check before requesting a quotation.</p>
       </section>
 
       <section className="container section" aria-labelledby="featured-title">
