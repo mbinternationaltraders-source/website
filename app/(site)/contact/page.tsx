@@ -1,7 +1,7 @@
 import { site, addressLines, whatsappLink } from "@/lib/site";
 import { ContactMap } from "@/components/contact-map";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { metadataFor } from "@/lib/seo";
+import { metadataFor, jsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { Letters } from "@/components/motion";
 import { DirectEnquiry } from "@/components/direct-enquiry";
 import { onlineEnquiriesConfigured } from "@/lib/server/enquiry-config";
@@ -14,7 +14,7 @@ export default function Contact() {
   return (
     <>
       <section className="container page-head">
-        <Letters as="h1" text="Contact" />
+        <Letters as="h1" className="title-long" text="Contact our Gujranwala team" />
         <p>
           A part number, a photo or a bulk requirement. WhatsApp is usually the
           fastest way to reach us. For international enquiries, include your delivery country,
@@ -76,6 +76,7 @@ export default function Contact() {
       <section className="container section map-section">
         <ContactMap />
       </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(localBusinessJsonLd()) }} />
     </>
   );
 }

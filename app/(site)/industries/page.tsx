@@ -4,8 +4,8 @@ import { ProductPhoto } from "@/components/product-photo";
 import { metadataFor } from "@/lib/seo";
 import { Letters } from "@/components/motion";
 export const metadata = metadataFor(
-  "Industries we serve",
-  "Find components for fan, washing machine, cooler, heater and kitchen appliance manufacturing.",
+  "Appliance Industries We Supply in Pakistan",
+  "Wholesale components for fan, washing machine, air cooler, heater and kitchen appliance manufacturers, supplied from Gujranwala, Pakistan.",
   "/industries",
 );
 export default async function Industries() {
@@ -13,7 +13,7 @@ export default async function Industries() {
   return (
     <>
       <section className="container page-head">
-        <Letters as="h1" text="Industries" />
+        <Letters as="h1" className="title-long" text="Industries we supply" />
         <p>
           Start with what you make. Each page lists the parts we supply for that
           appliance and what to tell us when you ask for a quote.

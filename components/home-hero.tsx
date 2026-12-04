@@ -79,7 +79,8 @@ export function HomeHero({ productCount, industryCount }: { productCount: number
         <source src="/videos/hero-motor-720.mp4" type="video/mp4" />
       </video>
       <div className="hero-content">
-        <Letters as="h1" id="hero-title" text="Built to run" className="hero-title" delay={150} stagger={45} />
+        {/* Display line, not the page heading: the H1 below names what the business sells and where. */}
+        <Letters as="p" text="Built to run" className="hero-title" delay={150} stagger={45} />
         <div className="hero-bottom">
           <Rise delay={650} className="hero-facts">
             <span>{productCount} products</span>
@@ -87,8 +88,10 @@ export function HomeHero({ productCount, industryCount }: { productCount: number
             <span>Gujranwala, Pakistan</span>
           </Rise>
           <Rise delay={780} className="hero-intro">
+            <h1 id="hero-title" className="hero-heading">
+              Wholesale appliance parts from Gujranwala, Pakistan: pumps, motors, bearings, timers and heating parts.
+            </h1>
             <p className="hero-lede">
-              <strong>Pumps, motors, bearings, timers and heating parts for appliance makers.</strong>{" "}
               Build a quote list and we confirm price, minimum order and delivery with you.
             </p>
             <div className="hero-actions">

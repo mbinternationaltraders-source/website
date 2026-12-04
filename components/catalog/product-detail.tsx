@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { productSearchCopy } from "@/lib/catalog/search-copy";
 import { useEffect, useState } from "react";
 import { useProductInquiry } from "../product-inquiry";
 import { Plus, Check } from "lucide-react";
@@ -76,7 +77,7 @@ export function ProductDetail({
         {product.family !== product.name && (
           <p className="product-family">{product.family}</p>
         )}
-        <h1>{product.name}</h1>
+        <h1>{productSearchCopy(product).heading}</h1>
         {product.model && (
           <p className="product-model">Model {product.model}</p>
         )}

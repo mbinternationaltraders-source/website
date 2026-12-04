@@ -1,6 +1,8 @@
 export type BuyingGuide = {
   slug: string;
   title: string;
+  /** Shorter search title; the full title stays the visible H1. */
+  seoTitle?: string;
   description: string;
   intro: string;
   productSlugs: string[];
@@ -16,6 +18,7 @@ export const buyingGuides: BuyingGuide[] = [
   {
     slug: "lh1020-cooler-pump-buying-guide",
     title: "LH1020 cooler pump: specifications and buying checks",
+    seoTitle: "LH1020 Cooler Pump Specs & Buying Checklist",
     description: "Check the LH1020 pump's listed 25 W rating, maximum head and flow, then prepare the installation details needed for a wholesale quotation.",
     intro: "The LH1020 is a submersible water-circulation pump listed for evaporative air coolers. Before buying a replacement or ordering a batch, match the labelled ratings and physical connections to the cooler. A model name alone does not confirm the whole installation.",
     productSlugs: ["water-cooler-pump-lh1020"],
@@ -45,6 +48,7 @@ export const buyingGuides: BuyingGuide[] = [
   {
     slug: "identify-washing-machine-timer",
     title: "How to identify a washing machine timer for an order",
+    seoTitle: "How to Identify a Washing Machine Timer",
     description: "Prepare a washing machine timer enquiry with the appliance model, wash or spin function, timing range, terminal layout and mounting measurements.",
     intro: "A useful washing machine timer enquiry identifies the appliance, the timer's function and its physical and electrical details. Sending only a wire count or a photograph of the front knob leaves important questions unanswered. Use this guide to prepare a replacement or wholesale order.",
     productSlugs: ["washing-machine-timer", "washer-buttons-and-switches"],
@@ -74,6 +78,7 @@ export const buyingGuides: BuyingGuide[] = [
   {
     slug: "motor-run-capacitor-ordering-checklist",
     title: "Motor-run capacitor specifications: an ordering checklist",
+    seoTitle: "Motor-Run Capacitor Specs: Ordering Checklist",
     description: "Read the details needed for a motor-run capacitor quote: capacitance in µF, voltage, tolerance, frequency, dimensions, terminals and application.",
     intro: "For a motor-run capacitor enquiry, send the complete label and the equipment requirement. Capacitance, voltage and case shape are separate details; none of them alone confirms a replacement. Our catalogue covers motor-run capacitor enquiries for fans, coolers and washing machines.",
     productSlugs: ["capacitors"],
