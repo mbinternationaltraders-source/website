@@ -9,12 +9,12 @@ import { testimonials } from "@/lib/proof";
 import { Showreel, type ReelItem } from "@/components/showreel";
 import { LoopVideo } from "@/components/loop-video";
 import { getVideo } from "@/lib/catalog/videos";
-import { metadataFor, jsonLd } from "@/lib/seo";
+import { metadataFor, jsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "Wholesale Appliance Components",
-  "Wholesale pumps, motors, bearings, timers and heating parts from Gujranwala, Pakistan. MB International Traders welcomes local and international enquiries.",
+  "Wholesale Appliance Parts Supplier in Pakistan",
+  "Wholesale cooler pumps, fan motors, capacitors, bearings, washing machine timers and heating parts from Gujranwala, Pakistan. Local and export enquiries.",
   "/",
 );
 
@@ -246,6 +246,7 @@ export default async function Home() {
                 addressCountry: "PK",
               },
             },
+            localBusinessJsonLd(),
             {
               "@context": "https://schema.org",
               "@type": "FAQPage",

@@ -10,6 +10,10 @@ import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { site } from "@/lib/site";
 import { guidesForIndustry } from "@/lib/buying-guides";
 import { BuyingGuideLinks } from "@/components/buying-guide-links";
+// Sourced local context, kept in code because industry copy in production comes from the database.
+const regionalContext: Record<string, string> = {
+  fan: "Pakistan's fan industry is clustered in Gujranwala and Gujrat, with Lahore and Karachi (Trade Development Authority of Pakistan). We supply fan components from Gujranwala.",
+};
 export async function generateStaticParams() {
   return (await getCatalog()).industries.map((i) => ({ slug: i.slug }));
 }
@@ -21,7 +25,13 @@ export async function generateMetadata({
   const data = await getIndustry((await params).slug);
   // Resolved before the page streams, so an unknown slug gets a real 404 status, not a "soft 404".
   if (!data) notFound();
-  return metadataFor(data.industry.name + " Components Supplier", data.industry.intro, `/industries/${data.industry.slug}`);
+  const { industry } = data;
+  const name = industry.name.replace(/\b\w/g, (c) => c.toUpperCase());
+  // Seed intros run 90–140 characters; finish short ones with where the parts are supplied from.
+  const description = industry.intro.length < 120
+    ? `${industry.intro} Wholesale supply from Gujranwala, Pakistan.`
+    : industry.intro;
+  return metadataFor(`${name} Parts Supplier in Pakistan`, description, `/industries/${industry.slug}`);
 }
 async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const data = await getIndustry((await params).slug);
@@ -41,6 +51,7 @@ async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
         </nav>
         <Letters as="h1" className="title-long" text={industry.headline} stagger={18} />
         <p>{industry.intro}</p>
+        {regionalContext[industry.slug] && <p>{regionalContext[industry.slug]}</p>}
       </section>
       <section className="container section-tight">
         <div className="product-grid">

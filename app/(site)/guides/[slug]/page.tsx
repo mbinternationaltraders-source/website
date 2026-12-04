@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const guide = getBuyingGuide((await params).slug);
   if (!guide) notFound();
-  return metadataFor(guide.title, guide.description, `/guides/${guide.slug}`);
+  return metadataFor(guide.seoTitle ?? guide.title, guide.description, `/guides/${guide.slug}`);
 }
 
 export default async function BuyingGuidePage({ params }: Props) {

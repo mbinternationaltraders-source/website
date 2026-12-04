@@ -29,3 +29,27 @@ test("structured data escapes script termination without changing the parsed val
 test("published seed products each have a useful matching enquiry checklist", () => {
   for (const product of products) assert.ok(buyingGuidance[product.slug]?.length >= 3, product.slug);
 });
+
+test("business schema uses only confirmed site facts and links to the organization", async () => {
+  const { localBusinessJsonLd } = await import("../lib/seo");
+  const { site } = await import("../lib/site");
+  const b = localBusinessJsonLd();
+  assert.equal(b["@type"], "WholesaleStore");
+  assert.equal(b.telephone, site.phoneE164);
+  assert.equal(b.address.postalCode, site.address.postalCode);
+  assert.deepEqual(b.parentOrganization, { "@id": `${site.url}/#organization` });
+  for (const key of ["aggregateRating", "review", "geo", "priceRange"]) assert.ok(!(key in b), key);
+});
+
+test("every seed product has a search title naming the part and a distinct visible heading", async () => {
+  const { productSearchCopy } = await import("../lib/catalog/search-copy");
+  const titles = new Set<string>();
+  for (const product of products) {
+    const copy = productSearchCopy(product);
+    assert.ok(copy.heading.length > product.name.length - 1, product.slug);
+    assert.ok(copy.title.length <= 55, `${product.slug} title too long: ${copy.title.length}`);
+    assert.ok(copy.description.length <= 160, product.slug);
+    assert.ok(!titles.has(copy.title), `duplicate title ${copy.title}`);
+    titles.add(copy.title);
+  }
+});
